@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -80,6 +81,15 @@ export default function Conta() {
           </p>
         )}
       </div>
+       
+       {perfil?.papel === "professor" && (
+          <Link
+            href="/professor/nova-aula"
+            className="mt-6 block rounded-lg bg-indigo-600 px-5 py-3 text-center font-semibold text-white hover:bg-indigo-500"
+          >
+            Cadastrar nova aula
+          </Link>
+        )}
 
       <button
         onClick={sair}

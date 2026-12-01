@@ -1,7 +1,16 @@
 import Link from "next/link";
-import { series } from "@/data/conteudos";
+import { createClient } from "@/lib/supabase/server";
 
-export default function ListaSeries() {
+type SerieItem = { slug: string; titulo: string; nivel: string; temas: { count: number }[] };
+
+export default async function ListaSeries() {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("series")
+    .select("slug, titulo, nivel, temas(count)")
+    .order("ordem");
+  const series = (data ?? []) as SerieItem[];
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-12">
       <h1 className="text-3xl font-bold">Aulas por série</h1>
@@ -16,7 +25,7 @@ export default function ListaSeries() {
           >
             <p className="text-sm font-medium text-indigo-600">{s.nivel}</p>
             <h2 className="mt-1 text-2xl font-bold">{s.titulo}</h2>
-            <p className="mt-3 text-sm text-slate-500">{s.temas.length} temas</p>
+            <p className="mt-3 text-sm text-slate-500">{s.temas[0]?.count ?? 0} temas</p>
           </Link>
         ))}
       </div>
